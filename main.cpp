@@ -3,10 +3,21 @@
 #include <cstring>
 #include <vector>
 
-/*char modifyStr(const char& str[], const char mod) {
-    char strCopy[] = str[].data();
-    char newStr[] = strCopy + mod;
-}*/
+void appendStr(char* str, const char* modif) {
+    size_t modifLen = strlen(modif);
+
+    for (int i = 0; i < 16; i++) {
+        if (*(str + i) == '\0') {
+            int j;
+            for (j = 0; j < modifLen; j++) {
+                *(str + i + j) = *(modif + j);
+            }
+            *(str + i + j) = '\0';
+
+            break;
+        }
+    }
+}
 
 std::vector<int> parseValue(const std::string& time) {
     std::vector<int> values;
@@ -25,7 +36,7 @@ std::vector<int> parseValue(const std::string& time) {
     return values;
 }
 
-std::string doMath(const int arrStart[], const int arrStop[]) {
+char* doMath(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
     int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
 
@@ -41,11 +52,19 @@ std::string doMath(const int arrStart[], const int arrStop[]) {
         resultSec
     };
 
-    std::string formOutput = "";
+    char* formOutput = new char[16];
 
     for (int i = 0; i < 3; i++) {
         if (results[i] < 10) {
-            formOutput += "0";
+            for (int i = 0; i < 16; i++) {
+                if (formOutput[i] == '\0') {
+                    formOutput[i] = '0';
+                    formOutput[i+1] = '\0';
+
+                    break;
+                }
+            }
+            // formOutput += "0";
         }
         formOutput += std::to_string(results[i]);
         if (i <= 1) formOutput += ":";
@@ -70,17 +89,17 @@ int main(int argc, char* argv[]) {
 
     for (int i = 0; i < argc; i++) {
         if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) {
-            int j;
-            for (j = 0; argvArg[j] != '/0'; j++) {
-                startTime[j] = argvArg[j];
+            int i;
+            for (i = 0; argvArg[i] != '/0'; i++) {
+                startTime[i] = argvArg[i];
             }
             startTime[i] = '/0';
         } else if (strcmp(argv[i], "-e") == 0 || strcmp(argv[i], "--end") == 0) {
-            int j;
-            for (j = 0; argvArg[j] != '/0'; j++) {
-                stopTime[j] = argvArg[j];
+            int i;
+            for (i = 0; argvArg[i] != '/0'; i++) {
+                stopTime[i] = argvArg[i];
             }
-            stopTime[j] = '/0';
+            stopTime[i] = '/0';
         } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
             displayHelp();
         }
