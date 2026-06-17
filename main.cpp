@@ -1,0 +1,83 @@
+#include <iostream>
+#include <string>
+#include <cstring>
+#include <vector>
+
+std::vector<int> parseValue(const std::string& time) {
+    std::vector<int> values;
+
+    char* timeStr = new char[time.length() + 1];
+    strcpy(timeStr, time.c_str());
+
+    char* token = strtok(timeStr, ":");
+
+    while (token != NULL) {
+        values.push_back(atoi(token));
+        token = strtok(NULL, ":");
+    }
+    
+    delete[] timeStr;
+    return values;
+}
+
+std::string doMath(const int arrStart[], const int arrStop[]) {
+    int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
+    int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
+
+    int diff = totalSecsStop - totalSecsStart;
+
+    int resultHour = diff / 3600;
+    int resultMinute = (diff % 3600) / 60;
+    int resultSec = diff % 60;
+
+    int results[] = {
+        resultHour,
+        resultMinute,
+        resultSec
+    };
+
+    std::string formOutput = "";
+
+    for (int i = 0; i < 3; i++) {
+        if (results[i] < 10) {
+            formOutput += "0";
+        }
+        formOutput += std::to_string(results[i]);
+        if (i <= 1) formOutput += ":";
+    }
+
+    return formOutput;
+}
+
+void displayHelp() {
+    std::cout << "C++ TIME CALCULATOR\n";
+    std::cout << "flags:\n";
+    std::cout << "-b or --begin    start time\n";
+    std::cout << "-e or --end      stop time\n";
+    std::cout << "-h or --help     display this help\n";
+    std::cout << "\n24h format:      hour:minute:second\n";
+    std::cout << "Example usage:   ./main -b 11:06:04 -e 16:14:03\n";
+}
+
+int main(int argc, char* argv[]) {
+    std::string startTime;
+    std::string stopTime;
+
+    for (int i = 0; i < argc; i++) {
+        if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) {
+            startTime = argv[i+1];
+        } else if (strcmp(argv[i], "-e") == 0 || strcmp(argv[i], "--end") == 0) {
+            stopTime = argv[i+1];
+        } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
+            displayHelp();
+        }
+    }
+
+    std::vector<int> startArr = parseValue(startTime);
+    std::vector<int> stopArr = parseValue(stopTime);
+    std::string result = doMath(startArr.data(), stopArr.data());
+    
+    std::cout << "Time diff: " << result << "\n";
+
+    return 0;
+}
