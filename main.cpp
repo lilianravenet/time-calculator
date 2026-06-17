@@ -3,6 +3,11 @@
 #include <cstring>
 #include <vector>
 
+/*char modifyStr(const char& str[], const char mod) {
+    char strCopy[] = str[].data();
+    char newStr[] = strCopy + mod;
+}*/
+
 std::vector<int> parseValue(const std::string& time) {
     std::vector<int> values;
 
@@ -60,8 +65,8 @@ void displayHelp() {
 }
 
 int main(int argc, char* argv[]) {
-    std::string startTime;
-    std::string stopTime;
+    char* startTime = new char[9];
+    char* stopTime = new char[9];
 
     for (int i = 0; i < argc; i++) {
         if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) {
@@ -78,6 +83,9 @@ int main(int argc, char* argv[]) {
     std::string result = doMath(startArr.data(), stopArr.data());
     
     std::cout << "Time diff: " << result << "\n";
+    
+    delete[] startTime;
+    delete[] stopTime;
 
     return 0;
 }
