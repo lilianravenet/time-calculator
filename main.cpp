@@ -1,5 +1,4 @@
 #include <iostream>
-#include <string>
 #include <cstring>
 #include <cstdlib>
 #include <vector>
@@ -45,9 +44,22 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
+void print(const char* str) {
+    int i = 0;
+
+    while (str[i] != '\0') len++;
+
+    write(1, str, i);
+}
+
+void println(const char* str) {
+    print(str);
+    print("\n");
+}
+
 int* parseValue(const char* time) {
     int* values = new int[buffSize];
-    int valuesLen = 0;
+    // int valuesLen = 0;
 
     char* timeStr = new char[time.length() + 1];
     strcpy(timeStr, time.c_str());
@@ -56,8 +68,8 @@ int* parseValue(const char* time) {
 
     while (token != NULL) {
         for (int i = 0; i < buffSize; i++) {
-            values[i] = atoi(token);
-            valuesLen++;
+            values[i] = atoi(token); // remove atoi
+            // valuesLen++;
         }
         token = strtok(NULL, ":");
     }
@@ -137,11 +149,13 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    std::vector<int> startArr = parseValue(startTime);
-    std::vector<int> stopArr = parseValue(stopTime);
+    int* startArr = parseValue(startTime);
+    int* stopArr = parseValue(stopTime);
     char* result = doMath(startArr.data(), stopArr.data()); // check if working tomorrow
     
-    std::cout << "Time diff: " << result << "\n";
+    print("Time diff: ");
+    println(result);
+    // std::cout << "Time diff: " << result << "\n";
     
     delete[] startTime;
     delete[] stopTime;
