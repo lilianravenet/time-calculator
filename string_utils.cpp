@@ -61,6 +61,20 @@ int strLen(const char* str) {
     return i;
 }
 
+char* strCopy(const char* str) {
+    int size = strLen(str);
+    char* copy = new char*[size++];
+
+    int i = 0;
+    while (i < size) {
+        copy[i] = str[i];
+        i++;
+    }
+    copy[i] = '\0';
+
+    return copy;
+}
+
 void appendStr(char* str, const char* modif) {
     size_t modifLen = strLen(modif);
 
@@ -84,8 +98,8 @@ int* parseValue(const char* time) {
     while (*(time + i) != '\0') i++;
 
     char* timeStr = new char[i + 1];
-    strcpy(timeStr, time); // strcpy <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-
+    strCopy(timeStr, time);
+    
     char* token = strtok(timeStr, ":");
     int position = 0;
 
