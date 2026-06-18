@@ -51,8 +51,18 @@ int strCompare(const char* str1, const char* str2) {
     return str1[i] - str2[i];
 }
 
+int strLen(const char* str) {
+    int i = 0;
+
+    while (str[i] != '\0') {
+        i++;
+    }
+
+    return i;
+}
+
 void appendStr(char* str, const char* modif) {
-    size_t modifLen = strlen(modif); // strlen <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+    size_t modifLen = strLen(modif);
 
     for (int i = 0; i < Constants::BUFFER_SIZE; i++) {
         if (*(str + i) == '\0') {
