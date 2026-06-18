@@ -1,11 +1,12 @@
 #include "display.h"
 #include "string_utils.h"
 #include "time_math.h"
+#include "constants.h"
 #include <cstring>
 
 int main(int argc, char* argv[]) {
-    char* startTime = new char[BUFFER_SIZE];
-    char* stopTime = new char[BUFFER_SIZE];
+    char* startTime = new char[Constants::BUFFER_SIZE];
+    char* stopTime = new char[Constants::BUFFER_SIZE];
 
     for (int i = 0; i < argc; i++) {
         int j;

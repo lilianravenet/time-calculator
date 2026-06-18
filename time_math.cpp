@@ -18,7 +18,7 @@ char* doMath(const int arrStart[], const int arrStop[]) {
         resultSec
     };
 
-    char* formOutput = new char[BUFFER_SIZE];
+    char* formOutput = new char[Constants::BUFFER_SIZE];
     formOutput[0] = '\0';
 
     for (int i = 0; i < 3; i++) {

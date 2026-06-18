@@ -4,7 +4,7 @@
 #include <cstring>
 
 char* intToStr(int value) {
-    char* str = new char[BUFFER_SIZE];
+    char* str = new char[Constants::BUFFER_SIZE];
     int i = 0;
 
     do {
@@ -15,7 +15,7 @@ char* intToStr(int value) {
     int final = i;
     str[i] = '\0';
 
-    char* strReverse = new char[BUFFER_SIZE];
+    char* strReverse = new char[Constants::BUFFER_SIZE];
 
     for (int j = 0; j < final; j++) {
         strReverse[j] = str[final - 1 - j];
@@ -40,7 +40,7 @@ int strToInt(const char* str) {
 void appendStr(char* str, const char* modif) {
     size_t modifLen = strlen(modif); // strlen
 
-    for (int i = 0; i < BUFFER_SIZE; i++) {
+    for (int i = 0; i < Constants::BUFFER_SIZE; i++) {
         if (*(str + i) == '\0') {
             int j;
             for (j = 0; j < modifLen; j++) {
