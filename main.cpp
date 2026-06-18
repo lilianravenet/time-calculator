@@ -1,13 +1,11 @@
 #include <unistd.h>
-#include <iostream>
 #include <cstring>
 #include <cstdlib>
-#include <vector>
 
-int buffSize = 16;
+constexpr size_t BUFFER_SIZE = 16;
 
 char* intToStr(int value) {
-    char* str = new char[buffSize];
+    char* str = new char[BUFFER_SIZE];
     int i = 0;
 
     do {
@@ -18,7 +16,7 @@ char* intToStr(int value) {
     int final = i;
     str[i] = '\0';
 
-    char* strReverse = new char[buffSize];
+    char* strReverse = new char[BUFFER_SIZE];
 
     for (int j = 0; j < final; j++) {
         strReverse[j] = str[final - 1 - j];
@@ -32,7 +30,7 @@ char* intToStr(int value) {
 void appendStr(char* str, const char* modif) {
     size_t modifLen = strlen(modif);
 
-    for (int i = 0; i < buffSize; i++) {
+    for (int i = 0; i < BUFFER_SIZE; i++) {
         if (*(str + i) == '\0') {
             int j;
             for (j = 0; j < modifLen; j++) {
@@ -59,7 +57,7 @@ void println(const char* str) {
 }
 
 int* parseValue(const char* time) { // also this one
-    int* values = new int[buffSize];
+    int* values = new int[BUFFER_SIZE];
 
     int i = 0;
     while (*(time + i) != '\0') i++;
@@ -70,7 +68,7 @@ int* parseValue(const char* time) { // also this one
     char* token = strtok(timeStr, ":");
 
     while (token != NULL) {
-        for (int i = 0; i < buffSize; i++) {
+        for (int i = 0; i < BUFFER_SIZE; i++) {
             values[i] = atoi(token); // remove atoi if possible
         }
         token = strtok(NULL, ":");
@@ -96,7 +94,7 @@ char* doMath(const int arrStart[], const int arrStop[]) {
         resultSec
     };
 
-    char* formOutput = new char[buffSize];
+    char* formOutput = new char[BUFFER_SIZE];
     formOutput[0] = '\0';
 
     for (int i = 0; i < 3; i++) {
@@ -126,8 +124,8 @@ void displayHelp() {
 }
 
 int main(int argc, char* argv[]) {
-    char* startTime = new char[buffSize];
-    char* stopTime = new char[buffSize];
+    char* startTime = new char[BUFFER_SIZE];
+    char* stopTime = new char[BUFFER_SIZE];
 
     for (int i = 0; i < argc; i++) {
         int j;
