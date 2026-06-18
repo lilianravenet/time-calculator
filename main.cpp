@@ -118,13 +118,14 @@ char* doMath(const int arrStart[], const int arrStop[]) {
 }
 
 void displayHelp() {
-    std::cout << "C++ TIME CALCULATOR\n";
-    std::cout << "flags:\n";
-    std::cout << "-b or --begin    start time\n";
-    std::cout << "-e or --end      stop time\n";
-    std::cout << "-h or --help     display this help\n";
-    std::cout << "\n24h format:      hour:minute:second\n";
-    std::cout << "Example usage:   ./main -b 11:06:04 -e 17:14:03\n";
+    println("C++ TIME CALCULATOR");
+    println("flags:");
+    println("-b or --begin    start time");
+    println("-e or --end      stop time");
+    println("-h or --help     display this help");
+    println("");
+    println("24h format:      HH:MM:SS");
+    println("Example usage:   ./main -b 11:06:04 -e 17:14:03");
 }
 
 int main(int argc, char* argv[]) {
