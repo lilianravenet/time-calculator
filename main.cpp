@@ -1,3 +1,4 @@
+#include <unistd.h>
 #include <iostream>
 #include <cstring>
 #include <cstdlib>
@@ -45,11 +46,11 @@ void appendStr(char* str, const char* modif) {
 }
 
 void print(const char* str) {
-    int i = 0;
+    int len = 0;
 
-    while (str[i] != '\0') len++;
+    while (str[len] != '\0') len++;
 
-    write(1, str, i);
+    write(1, str, len);
 }
 
 void println(const char* str) {
@@ -59,17 +60,18 @@ void println(const char* str) {
 
 int* parseValue(const char* time) {
     int* values = new int[buffSize];
-    // int valuesLen = 0;
 
-    char* timeStr = new char[time.length() + 1];
-    strcpy(timeStr, time.c_str());
+    int i = 0;
+    while (*(time + i) != '\0') i++;
+
+    char* timeStr = new char[i + 1];
+    strcpy(timeStr, time);
 
     char* token = strtok(timeStr, ":");
 
     while (token != NULL) {
         for (int i = 0; i < buffSize; i++) {
             values[i] = atoi(token); // remove atoi
-            // valuesLen++;
         }
         token = strtok(NULL, ":");
     }
@@ -99,7 +101,8 @@ char* doMath(const int arrStart[], const int arrStop[]) {
     for (int i = 0; i < 3; i++) {
         if (results[i] < 10) {
             char* zero = new char[1];
-            *zero[0] = '0';
+            *zero = '0';
+            // *zero[0] = '0';
             appendStr(formOutput, zero);
             delete[] zero;
         }
@@ -108,7 +111,8 @@ char* doMath(const int arrStart[], const int arrStop[]) {
         
         if (i <= 1) {
             char* colon = new char[1];
-            *colon[0] = ':';
+            *colon = ':';
+            // *colon[0] = ':';
             appendStr(formOutput, colon);
             delete[] colon;
         }
@@ -133,16 +137,18 @@ int main(int argc, char* argv[]) {
     char* stopTime = new char[buffSize];
 
     for (int i = 0; i < argc; i++) {
-        if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) {
-            int i;
-            for (i = 0; argvArg[i] != '\0'; i++) {
-                startTime[i] = argvArg[i];
+        int j;
+
+        if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) { 
+            char* argvArg = argv[i + 1];
+            for (j = 0; argvArg[j] != '\0'; j++) {
+                startTime[i] = argvArg[j];
             }
             startTime[i] = '\0';
         } else if (strcmp(argv[i], "-e") == 0 || strcmp(argv[i], "--end") == 0) {
-            int i;
-            for (i = 0; argvArg[i] != '\0'; i++) {
-                stopTime[i] = argvArg[i];
+            char* argvArg = argv[i + 1];
+            for (j = 0; argvArg[j] != '\0'; j++) {
+                stopTime[i] = argvArg[j];
             }
             stopTime[i] = '\0';
         } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
@@ -152,7 +158,7 @@ int main(int argc, char* argv[]) {
 
     int* startArr = parseValue(startTime);
     int* stopArr = parseValue(stopTime);
-    char* result = doMath(startArr.data(), stopArr.data()); // check if working tomorrow
+    char* result = doMath(startArr, stopArr); // can't use .data()
     
     print("Time diff: ");
     println(result);
