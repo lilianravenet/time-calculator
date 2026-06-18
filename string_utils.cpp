@@ -37,8 +37,22 @@ int strToInt(const char* str) {
     return result;
 }
 
+int strCompare(const char* str1, const char* str2) {
+    int i = 0;
+    
+    while (str1[i] == str2[i]) {
+        if (str1[i] == '\0') {
+            return 0;
+        }
+
+        i++;
+    }
+
+    return str1[i] - str2[i];
+}
+
 void appendStr(char* str, const char* modif) {
-    size_t modifLen = strlen(modif); // strlen
+    size_t modifLen = strlen(modif); // strlen <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
     for (int i = 0; i < Constants::BUFFER_SIZE; i++) {
         if (*(str + i) == '\0') {
@@ -60,7 +74,7 @@ int* parseValue(const char* time) {
     while (*(time + i) != '\0') i++;
 
     char* timeStr = new char[i + 1];
-    strcpy(timeStr, time); // strcpy
+    strcpy(timeStr, time); // strcpy <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
     char* token = strtok(timeStr, ":");
     int position = 0;

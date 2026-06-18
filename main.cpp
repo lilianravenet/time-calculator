@@ -11,19 +11,19 @@ int main(int argc, char* argv[]) {
     for (int i = 0; i < argc; i++) {
         int j;
 
-        if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) { // strcmp
+        if (strCompare(argv[i], "-b") == 0 || strCompare(argv[i], "--begin") == 0) {
             char* argvArg = argv[i + 1];
             for (j = 0; argvArg[j] != '\0'; j++) {
                 startTime[j] = argvArg[j];
             }
             startTime[j] = '\0';
-        } else if (strcmp(argv[i], "-e") == 0 || strcmp(argv[i], "--end") == 0) { // strcmp
+        } else if (strCompare(argv[i], "-e") == 0 || strCompare(argv[i], "--end") == 0) {
             char* argvArg = argv[i + 1];
             for (j = 0; argvArg[j] != '\0'; j++) {
                 stopTime[j] = argvArg[j];
             }
             stopTime[j] = '\0';
-        } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) { // strcmp
+        } else if (strCompare(argv[i], "-h") == 0 || strCompare(argv[i], "--help") == 0) {
             displayHelp();
         }
     }
