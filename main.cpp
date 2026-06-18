@@ -6,9 +6,9 @@
 
 int buffSize = 16;
 
-char* intToStr(int value) {
+char* intToStr(int value) { // this one
     char* str = new char[buffSize];
-    int i;
+    int i = 0;
 
     do {
         str[i++] = (value % 10) + '0';
@@ -19,17 +19,17 @@ char* intToStr(int value) {
     str[i] = '\0';
 
     char* strReverse = new char[buffSize];
-    int j;
 
-    for (; i >= 0; i--) {
-        for (j = 0; j < final; j++) {
-            strReverse[j] = str[i];
-        }
+    for (int j = 0; j < final; j++) {
+        strReverse[j] = str[final - 1 - j];
     }
+
+    strReverse[final] = '\0';
+    
     return strReverse;
 }
 
-void appendStr(char* str, const char* modif) {
+void appendStr(char* str, const char* modif) { // this one too
     size_t modifLen = strlen(modif);
 
     for (int i = 0; i < buffSize; i++) {
@@ -58,7 +58,7 @@ void println(const char* str) {
     print("\n");
 }
 
-int* parseValue(const char* time) {
+int* parseValue(const char* time) { // also this one
     int* values = new int[buffSize];
 
     int i = 0;
@@ -80,7 +80,7 @@ int* parseValue(const char* time) {
     return values;
 }
 
-char* doMath(const int arrStart[], const int arrStop[]) {
+char* doMath(const int arrStart[], const int arrStop[]) { // aaand this one
     int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
     int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
 
