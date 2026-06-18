@@ -1,8 +1,6 @@
 #ifndef STRING_UTILS_H
 #define STRING_UTILS_H
 
-#include <cstring>
-
 char* intToStr(int value);
 int strToInt(const char* str);
 int strCompare(const char* str1, const char* str2);

@@ -36,7 +36,7 @@ int strToInt(const char* str) {
     return result;
 }
 
-int strCompare(const char* str1, const char* str2) { // error: ambiguating new declaration
+int strCompare(const char* str1, const char* str2) {
     int i = 0;
     
     while (str1[i] == str2[i]) {
@@ -75,7 +75,7 @@ char* strCopy(const char* str) {
 }
 
 void appendStr(char* str, const char* modif) {
-    size_t modifLen = strLen(modif);
+    int modifLen = strLen(modif);
 
     for (int i = 0; i < Constants::BUFFER_SIZE; i++) {
         if (*(str + i) == '\0') {
