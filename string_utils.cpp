@@ -1,7 +1,5 @@
 #include "string_utils.h"
 #include "constants.h"
-// temp
-#include <cstring>
 
 char* intToStr(int value) {
     char* str = new char[Constants::BUFFER_SIZE];
@@ -22,6 +20,7 @@ char* intToStr(int value) {
     }
 
     strReverse[final] = '\0';
+    delete[] str;
 
     return strReverse;
 }
@@ -94,20 +93,20 @@ void appendStr(char* str, const char* modif) {
 int* parseValue(const char* time) {
     int* values = new int[3];
 
-    int i = 0;
-    while (*(time + i) != '\0') i++;
-
-    char* timeStr = new char[i + 1];
-    strCopy(timeStr, time);
-    
-    char* token = strtok(timeStr, ":");
     int position = 0;
+    int currentValue = 0;
 
-    while (token != NULL) {
-        values[position++] = strToInt(token);
-        token = strtok(NULL, ":");
+    for (int i = 0; time[i] != '\0'; i++) {
+        if (time[i] == ':') {
+            values[position++] = currentValue;
+            currentValue = 0;
+        } else {
+            currentValue *= 10;
+            currentValue += time[i] - '0';
+        }
     }
-    
-    delete[] timeStr;
+
+    values[position] = currentValue;
+
     return values;
 }
