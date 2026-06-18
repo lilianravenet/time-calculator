@@ -36,7 +36,7 @@ int strToInt(const char* str) {
     return result;
 }
 
-int strCompare(const char* str1, const char* str2) {
+int strCompare(const char* str1, const char* str2) { // error: ambiguating new declaration
     int i = 0;
     
     while (str1[i] == str2[i]) {
@@ -62,7 +62,7 @@ int strLen(const char* str) {
 
 char* strCopy(const char* str) {
     int size = strLen(str);
-    char* copy = new char*[size++];
+    char* copy = new char[size++];
 
     int i = 0;
     while (i < size) {

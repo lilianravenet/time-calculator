@@ -5,7 +5,9 @@
 
 char* intToStr(int value);
 int strToInt(const char* str);
-bool strCompare(const char* str1, const char* str2);
+int strCompare(const char* str1, const char* str2);
+int strLen(const char* str);
+char* strCopy(const char* str);
 void appendStr(char* str, const char* modif);
 int* parseValue(const char* time);
 
