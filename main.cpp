@@ -6,7 +6,7 @@
 
 int buffSize = 16;
 
-char* intToStr(int value) { // this one
+char* intToStr(int value) {
     char* str = new char[buffSize];
     int i = 0;
 
@@ -25,11 +25,11 @@ char* intToStr(int value) { // this one
     }
 
     strReverse[final] = '\0';
-    
+
     return strReverse;
 }
 
-void appendStr(char* str, const char* modif) { // this one too
+void appendStr(char* str, const char* modif) {
     size_t modifLen = strlen(modif);
 
     for (int i = 0; i < buffSize; i++) {
@@ -71,7 +71,7 @@ int* parseValue(const char* time) { // also this one
 
     while (token != NULL) {
         for (int i = 0; i < buffSize; i++) {
-            values[i] = atoi(token); // remove atoi
+            values[i] = atoi(token); // remove atoi if possible
         }
         token = strtok(NULL, ":");
     }
@@ -80,7 +80,7 @@ int* parseValue(const char* time) { // also this one
     return values;
 }
 
-char* doMath(const int arrStart[], const int arrStop[]) { // aaand this one
+char* doMath(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
     int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
 
@@ -97,24 +97,17 @@ char* doMath(const int arrStart[], const int arrStop[]) { // aaand this one
     };
 
     char* formOutput = new char[buffSize];
+    formOutput[0] = '\0';
 
     for (int i = 0; i < 3; i++) {
         if (results[i] < 10) {
-            char* zero = new char[1];
-            *zero = '0';
-            // *zero[0] = '0';
-            appendStr(formOutput, zero);
-            delete[] zero;
+            appendStr(formOutput, "0");
         }
 
         appendStr(formOutput, intToStr(results[i]));
         
         if (i <= 1) {
-            char* colon = new char[1];
-            *colon = ':';
-            // *colon[0] = ':';
-            appendStr(formOutput, colon);
-            delete[] colon;
+            appendStr(formOutput, ":");
         }
     }
 
@@ -158,7 +151,7 @@ int main(int argc, char* argv[]) {
 
     int* startArr = parseValue(startTime);
     int* stopArr = parseValue(stopTime);
-    char* result = doMath(startArr, stopArr); // can't use .data()
+    char* result = doMath(startArr, stopArr);
     
     print("Time diff: ");
     println(result);
