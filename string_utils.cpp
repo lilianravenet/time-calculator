@@ -1,0 +1,75 @@
+#include "string_utils.h"
+#include "constants.h"
+// temp
+#include <cstring>
+
+char* intToStr(int value) {
+    char* str = new char[BUFFER_SIZE];
+    int i = 0;
+
+    do {
+        str[i++] = (value % 10) + '0';
+        value /= 10;
+    } while (value > 0);
+
+    int final = i;
+    str[i] = '\0';
+
+    char* strReverse = new char[BUFFER_SIZE];
+
+    for (int j = 0; j < final; j++) {
+        strReverse[j] = str[final - 1 - j];
+    }
+
+    strReverse[final] = '\0';
+
+    return strReverse;
+}
+
+int strToInt(const char* str) {
+    int result = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        result *= 10;
+        result += str[i] - '0';
+    }
+
+    return result;
+}
+
+void appendStr(char* str, const char* modif) {
+    size_t modifLen = strlen(modif); // strlen
+
+    for (int i = 0; i < BUFFER_SIZE; i++) {
+        if (*(str + i) == '\0') {
+            int j;
+            for (j = 0; j < modifLen; j++) {
+                *(str + i + j) = *(modif + j);
+            }
+            *(str + i + j) = '\0';
+
+            break;
+        }
+    }
+}
+
+int* parseValue(const char* time) {
+    int* values = new int[3];
+
+    int i = 0;
+    while (*(time + i) != '\0') i++;
+
+    char* timeStr = new char[i + 1];
+    strcpy(timeStr, time); // strcpy
+
+    char* token = strtok(timeStr, ":");
+    int position = 0;
+
+    while (token != NULL) {
+        values[position++] = strToInt(token);
+        token = strtok(NULL, ":");
+    }
+    
+    delete[] timeStr;
+    return values;
+}
