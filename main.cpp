@@ -135,16 +135,16 @@ int main(int argc, char* argv[]) {
     for (int i = 0; i < argc; i++) {
         if (strcmp(argv[i], "-b") == 0 || strcmp(argv[i], "--begin") == 0) {
             int i;
-            for (i = 0; argvArg[i] != '/0'; i++) {
+            for (i = 0; argvArg[i] != '\0'; i++) {
                 startTime[i] = argvArg[i];
             }
-            startTime[i] = '/0';
+            startTime[i] = '\0';
         } else if (strcmp(argv[i], "-e") == 0 || strcmp(argv[i], "--end") == 0) {
             int i;
-            for (i = 0; argvArg[i] != '/0'; i++) {
+            for (i = 0; argvArg[i] != '\0'; i++) {
                 stopTime[i] = argvArg[i];
             }
-            stopTime[i] = '/0';
+            stopTime[i] = '\0';
         } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
             displayHelp();
         }
@@ -156,7 +156,6 @@ int main(int argc, char* argv[]) {
     
     print("Time diff: ");
     println(result);
-    // std::cout << "Time diff: " << result << "\n";
     
     delete[] startTime;
     delete[] stopTime;
