@@ -6,6 +6,10 @@ char* doMath(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
     int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
 
+    if (totalSecsStart > totalSecsStop) {
+        totalSecsStop += ( 24 * 3600 );
+    }
+
     int diff = totalSecsStop - totalSecsStart;
 
     int resultHour = diff / 3600;
