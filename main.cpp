@@ -31,8 +31,8 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    int* startArr = parseValue(startTime);
-    int* stopArr = parseValue(stopTime);
+    int* startArr = parseValue(startTime, ":");
+    int* stopArr = parseValue(stopTime, ":");
     char* result = doMath(startArr, stopArr);
     
     print("Time diff: ");

@@ -7,6 +7,6 @@ int strCompare(const char* str1, const char* str2);
 int strLen(const char* str);
 char* strCopy(const char* str);
 void appendStr(char* str, const char* modif);
-int* parseValue(const char* time);
+int* parseValue(const char* time, const char* limit);
 
 #endif

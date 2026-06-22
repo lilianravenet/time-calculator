@@ -90,14 +90,14 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
-int* parseValue(const char* time) {
+int* parseValue(const char* time, const char* limit) {
     int* values = new int[3];
 
     int position = 0;
     int currentValue = 0;
 
     for (int i = 0; time[i] != '\0'; i++) {
-        if (time[i] == ':') {
+        if (time[i] == limit[0]) {
             values[position++] = currentValue;
             currentValue = 0;
         } else {
