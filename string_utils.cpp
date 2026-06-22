@@ -74,6 +74,10 @@ char* strCopy(const char* str) {
     return copy;
 }
 
+bool isDigit(const char c) {
+    return c >= '0' && c <= '9';
+}
+
 void appendStr(char* str, const char* modif) {
     int modifLen = strLen(modif);
 
@@ -90,25 +94,33 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
-int* parseValue(const char* time, const char* limit) { // "DD/MM/YYYY HH:MM:SS" -> [YYYY, MM, DD, HH, MM, SS]
-    int* values = new int[Constants::BUFFER_SIZE / 2];
+int* parseValue(const char* time) { // "DD/MM/YYYY HH:MM:SS" -> [YYYY, MM, DD, HH, MM, SS]
+    int* values = new int[6];
 
     int position = 0;
     int currentValue = 0;
 
+    bool isReadingDigit = false;
+
     for (int i = 0; time[i] != '\0'; i++) {
-        if (time[i] == limit[0]) {
-            values[position++] = currentValue;
-            currentValue = 0;
-        } else if (time[i] == ' ') {
-            continue;
-        } else {
+        if (isDigit(time[i])) {
             currentValue *= 10;
             currentValue += time[i] - '0';
+
+            isReadingDigit = true;
+        } else if (isReadingDigit) {
+            values[position++] = currentValue;
+            currentValue = 0;
+            
+            isReadingDigit = false;
         }
     }
 
     values[position] = currentValue;
+
+    int bucket = values[0];
+    values[0] = values[2];
+    values[2] = bucket;
 
     return values;
 }
