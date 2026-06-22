@@ -90,8 +90,8 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
-int* parseValue(const char* time, const char* limit) {
-    int* values = new int[3];
+int* parseValue(const char* time, const char* limit) { // "DD/MM/YYYY HH:MM:SS" -> [YYYY, MM, DD, HH, MM, SS]
+    int* values = new int[Constants::BUFFER_SIZE / 2];
 
     int position = 0;
     int currentValue = 0;
@@ -100,6 +100,8 @@ int* parseValue(const char* time, const char* limit) {
         if (time[i] == limit[0]) {
             values[position++] = currentValue;
             currentValue = 0;
+        } else if (time[i] == ' ') {
+            continue;
         } else {
             currentValue *= 10;
             currentValue += time[i] - '0';

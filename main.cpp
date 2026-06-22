@@ -4,8 +4,9 @@
 #include "constants.h"
 
 int main(int argc, char* argv[]) {
-    char* startTime = new char[Constants::BUFFER_SIZE];
-    char* stopTime = new char[Constants::BUFFER_SIZE];
+    // [year, month, day, hour, minute, second]
+    char* startTime = new char[Constants::BUFFER_SIZE / 2];
+    char* stopTime = new char[Constants::BUFFER_SIZE / 2];
 
     for (int i = 0; i < argc; i++) {
         int j;
@@ -18,6 +19,7 @@ int main(int argc, char* argv[]) {
             }
 
             startTime[j] = '\0';
+
         } else if (strCompare(argv[i], "-e") == 0 || strCompare(argv[i], "--end") == 0) {
             char* argvArg = argv[i + 1];
 
@@ -26,6 +28,7 @@ int main(int argc, char* argv[]) {
             }
 
             stopTime[j] = '\0';
+
         } else if (strCompare(argv[i], "-h") == 0 || strCompare(argv[i], "--help") == 0) {
             displayHelp();
         }
