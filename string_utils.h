@@ -6,7 +6,9 @@ int strToInt(const char* str);
 int strCompare(const char* str1, const char* str2);
 int strLen(const char* str);
 char* strCopy(const char* str);
+bool isDigit(const char c);
 void appendStr(char* str, const char* modif);
+int* organizeDateTime(int* array)
 int* parseValue(const char* time);
 
 #endif

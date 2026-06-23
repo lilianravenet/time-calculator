@@ -74,6 +74,10 @@ char* strCopy(const char* str) {
     return copy;
 }
 
+bool isDigit(const char c) {
+    return c >= '0' && c <= '9';
+}
+
 void appendStr(char* str, const char* modif) {
     int modifLen = strLen(modif);
 
@@ -90,19 +94,31 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
+int* organizeDateTime(int* array) {
+    int bucket = array[0];
+    array[0] = array[2];
+    array[2] = bucket;
+}
+
 int* parseValue(const char* time) {
     int* values = new int[3];
 
     int position = 0;
     int currentValue = 0;
 
+    bool isReadingDigit = false;
+
     for (int i = 0; time[i] != '\0'; i++) {
-        if (time[i] == ':') {
-            values[position++] = currentValue;
-            currentValue = 0;
-        } else {
+        if (isDigit(time[i])) {
             currentValue *= 10;
             currentValue += time[i] - '0';
+
+            isReadingDigit = true;
+        } else if (isReadingDigit) {
+            values[position++] = currentValue;
+            currentValue = 0;
+            
+            isReadingDigit = false;
         }
     }
 
