@@ -3,7 +3,7 @@
 
 namespace Constants {
     constexpr int BUFFER_SIZE = 16;
-    int daysPerMonth = [
+    constexpr int daysPerMonth = [
         31, // Jan
         28, // Feb
         31, // Mar
