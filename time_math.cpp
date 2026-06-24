@@ -82,8 +82,6 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
     }
 
     return formOutput;
-<<<<<<< HEAD
-=======
 }
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
@@ -99,5 +97,4 @@ char* calcDate(const int arrStart[], const int arrStop[]) {
     delete[] diffStr;
 
     return formOutput;
->>>>>>> no-librairies
 }
