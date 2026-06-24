@@ -2,14 +2,8 @@
 #include "string_utils.h"
 #include "constants.h"
 
-bool isLeapYear(const int year) {
-    if ((year % 4) == 0 || (year % 400) == 0) {
-        if ((year % 100) == 0) {
-            return false;
-        }
-        return true;
-    }
-    return false;
+bool isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
 char* calcTime(const int arrStart[], const int arrStop[]) {
@@ -58,13 +52,35 @@ char* calcDate(const int arrStart[], const int arrStop[]) {
         daysStartYear = 366;
         Constants::daysPerMonth[1] = 29;
     }
+
+    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * Constants::daysPerMonth[arrStart[1] - 1] + arrStart[2];
+
     if (isLeapYear(arrStop[0])) {
         daysStopYear = 366;
         Constants::daysPerMonth[1] = 29;
+    } else {
+        Constants::daysPerMonth[1] = 28;
     }
 
-    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * Constants::daysPerMonth[arrStart[1] - 1] + arrStart[2];
     int totalDaysStop = arrStop[0] * daysStopYear + arrStop[1] * Constants::daysPerMonth[arrStop[1] - 1] + arrStop[2];
+    if (Constants::daysPerMonth[1] == 29) Constants::daysPerMonth[1] = 28;
 
-    int diff = totalDaysStop - totalDaysStart;
+    int diff = 0;
+    int currentYear = arrStart[0];
+    int currentMonth = arrStart[1];
+    int currentDay = arrStart[2];
+    for ( ; currentYear <= arrStop[0]; currentYear++) {                                      // year counter
+        for ( ; currentMonth <= 12; currentMonth++) {                                        // month counter
+            for ( ; currentDay <= Constants::daysPerMonth[currentMonth - 1]; currentDay++) { // day counter
+                diff++;
+            }
+            currentDay = 1;
+        }
+        currentMonth = 1;
+    }
+
+    int resultYear;
+
+    char* formOutput = new char[11];
+    formOutput[0] = '\0';
 }
