@@ -94,7 +94,7 @@ void appendStr(char* str, const char* modif) {
     }
 }
 
-int* organizeDateTime(int* array) {
+void organizeDateTime(int* array) {
     // "DD/MM/YYYY HH:MM:SS" -> [YYYY, MM, DD, HH, MM, SS]
 
     int bucket = array[0];
