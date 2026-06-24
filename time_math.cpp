@@ -51,35 +51,20 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
 }
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
-    int* daysPerMonth = [
-        31, // Jan
-        28, // Feb
-        31, // March
-        30, // Apr
-        31, // May
-        30, // June
-        31, // July
-        31, // Aug
-        30, // Sept
-        31, // Oct
-        30, // Nov
-        31  // Dec
-    ];
-
     int daysStartYear = 365;
     int daysStopYear = 365;
 
     if (isLeapYear(arrStart[0])) {
         daysStartYear = 366;
-        daysPerMonth[1] = 29;
+        Constants::daysPerMonth[1] = 29;
     }
     if (isLeapYear(arrStop[0])) {
         daysStopYear = 366;
-        daysPerMonth[1] = 29;
+        Constants::daysPerMonth[1] = 29;
     }
 
-    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * daysPerMonth[arrStart[1] - 1] + arrStart[2];
-    int totalDaysStop = arrStop[0] * daysStopYear + arrStop[1] * daysPerMonth[arrStop[1] - 1] + arrStop[2];
+    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * Constants::daysPerMonth[arrStart[1] - 1] + arrStart[2];
+    int totalDaysStop = arrStop[0] * daysStopYear + arrStop[1] * Constants::daysPerMonth[arrStop[1] - 1] + arrStop[2];
 
     int diff = totalDaysStop - totalDaysStart;
 }
