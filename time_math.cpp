@@ -2,6 +2,15 @@
 #include "string_utils.h"
 #include "constants.h"
 
+bool isLeapYear(const int year) {
+    if ((year % 4) == 0 || (year % 400) == 0) {
+        if ((year % 100) == 0) {
+            return false;
+        }
+        return true;
+    }
+}
+
 char* calcTime(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[3] * 3600 + arrStart[4] * 60 + arrStart[5];
     int totalSecsStop = arrStop[3] * 3600 + arrStop[4] * 60 + arrStop[5];
@@ -41,18 +50,35 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
 }
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
+    int* daysPerMonth = [
+        31, // Jan
+        28, // Feb
+        31, // March
+        30, // Apr
+        31, // May
+        30, // June
+        31, // July
+        31, // Aug
+        30, // Sept
+        31, // Oct
+        30, // Nov
+        31  // Dec
+    ];
+
     int daysStartYear = 365;
     int daysStopYear = 365;
 
-    if ((arrStart[0] % 4) == 0) {
+    if (isLeapYear(arrStart[0])) {
         daysStartYear = 366;
+        daysPerMonth[1] = 29;
     }
-    if ((arrStop[0] % 4) == 0) {
+    if (isLeapYear(arrStop[0])) {
         daysStopYear = 366;
+        daysPerMonth[1] = 29;
     }
 
-    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * 31 + arrStart[2];
-    int totalDaysStop = arrStop[0] * daysStopYear + arrStop[1] * 31 + arrStop[2];
+    int totalDaysStart = arrStart[0] * daysStartYear + arrStart[1] * daysPerMonth[arrStart[1] - 1] + arrStart[2];
+    int totalDaysStop = arrStop[0] * daysStopYear + arrStop[1] * daysPerMonth[arrStop[1] - 1] + arrStop[2];
 
     int diff = totalDaysStop - totalDaysStart;
 }
