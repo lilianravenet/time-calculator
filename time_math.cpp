@@ -9,6 +9,7 @@ bool isLeapYear(const int year) {
         }
         return true;
     }
+    return false;
 }
 
 char* calcTime(const int arrStart[], const int arrStop[]) {
