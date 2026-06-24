@@ -2,11 +2,6 @@
 #include "string_utils.h"
 #include "constants.h"
 
-<<<<<<< HEAD
-char* doMath(const int arrStart[], const int arrStop[]) {
-    int totalSecsStart = arrStart[0] * 3600 + arrStart[1] * 60 + arrStart[2];
-    int totalSecsStop = arrStop[0] * 3600 + arrStop[1] * 60 + arrStop[2];
-=======
 bool isLeapYear(int year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
@@ -48,7 +43,6 @@ int daysSinceYearZero(const int date[]) {
 char* calcTime(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[3] * 3600 + arrStart[4] * 60 + arrStart[5];
     int totalSecsStop = arrStop[3] * 3600 + arrStop[4] * 60 + arrStop[5];
->>>>>>> no-librairies
 
     if (totalSecsStart > totalSecsStop) {
         totalSecsStop += ( 24 * 3600 );
