@@ -98,6 +98,8 @@ int* organizeDateTime(int* array) {
     int bucket = array[0];
     array[0] = array[2];
     array[2] = bucket;
+
+    return array;
 }
 
 int* parseValue(const char* time) {
