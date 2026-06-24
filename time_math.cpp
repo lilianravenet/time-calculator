@@ -80,6 +80,15 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
     int diff = daysSinceYearZero(arrStop) - daysSinceYearZero(arrStart);
+    char* diffStr = intToStr(diff);
+    int numOfDigits = strLen(diffStr);
+    char* formOutput = new char[numOfDigits + 2];
+    formOutput[0] = '\0';
 
-    return appendStr(intToStr(diff), "d");
+    appendStr(formOutput, diffStr);
+    appendStr(formOutput, "d");
+
+    delete[] diffStr;
+
+    return formOutput;
 }
