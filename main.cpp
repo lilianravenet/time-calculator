@@ -36,7 +36,10 @@ int main(int argc, char* argv[]) {
 
     int* startArr = organizeDateTime(parseValue(startTime));
     int* stopArr = organizeDateTime(parseValue(stopTime));
-    char* result = appendStr(calcDate(startArr, stopArr), calcTime(startArr, stopArr));
+
+    char* resultDate = calcDate(startArr, stopArr);
+    char* resultTime = calcTime(startArr, stopArr);
+    char* result = appendStr(resultDate, resultTime);
     
     print("Time diff: ");
     println(result);
