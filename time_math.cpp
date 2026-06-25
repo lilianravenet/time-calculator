@@ -80,15 +80,22 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
     int diff = daysSinceYearZero(arrStop) - daysSinceYearZero(arrStart);
-    char* diffStr = intToStr(diff);
-    int numOfDigits = strLen(diffStr);
-    char* formOutput = new char[numOfDigits + 2];
+    int resultWeek = diff / 7;
+    int resultDay = diff % 7;
+
+    char* weekStr = intToStr(resultWeek);
+    char* dayStr = intToStr(resultDay);
+    int numOfDigits = strLen(weekStr) + strLen(dayStr);
+    char* formOutput = new char[numOfDigits + 4];
     formOutput[0] = '\0';
 
-    appendStr(formOutput, diffStr);
+    appendStr(formOutput, weekStr);
+    appendStr(formOutput, "w ");
+    appendStr(formOutput, dayStr);
     appendStr(formOutput, "d");
 
-    delete[] diffStr;
+    delete[] weekStr;
+    delete[] dayStr;
 
     return formOutput;
 }
