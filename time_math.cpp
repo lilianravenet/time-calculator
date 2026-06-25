@@ -85,12 +85,23 @@ char* calcDate(const int arrStart[], const int arrStop[]) {
 
     char* weekStr = intToStr(resultWeek);
     char* dayStr = intToStr(resultDay);
-    int numOfDigits = strLen(weekStr) + strLen(dayStr);
+
+    int numOfDigits;
+
+    if (resultWeek != 0) {
+        numOfDigits = strLen(weekStr) + strLen(dayStr);
+    } else {
+        numOfDigits = strLen(dayStr);
+    }
+
     char* formOutput = new char[numOfDigits + 4];
     formOutput[0] = '\0';
 
-    appendStr(formOutput, weekStr);
-    appendStr(formOutput, "w ");
+    if (resultWeek != 0) {
+        appendStr(formOutput, weekStr);
+        appendStr(formOutput, "w ");
+    }
+    
     appendStr(formOutput, dayStr);
     appendStr(formOutput, "d");
 
