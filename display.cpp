@@ -20,6 +20,6 @@ void displayHelp() {
     println("-e or --end      stop time");
     println("-h or --help     display this help");
     println("");
-    println("24h format:      HH:MM:SS");
-    println("Example usage:   ./main -b 11:06:04 -e 17:14:03");
+    println("24h format:      DD/MM/YYYY HH:MM:SS");
+    println("Example usage:   ./main -b \"9/3/2012 11:06:04\" -e \"26/6/2026 17:14:03\"");
 }

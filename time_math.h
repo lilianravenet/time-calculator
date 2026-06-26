@@ -2,6 +2,7 @@
 #define TIME_MATH_H
 
 bool isLeapYear(const int year);
+bool midnightCross(const int start[], const int stop[]);
 int getDaysInMonth(int month, int year);
 int daysSinceYearZero(const int date[]);
 char* calcTime(const int arrStart[], const int arrStop[]);
