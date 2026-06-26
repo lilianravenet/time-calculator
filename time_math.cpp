@@ -6,6 +6,13 @@ bool isLeapYear(int year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
+bool midnightCross(const int start[], const int stop[]) {
+    int startSecs = start[3] * 3600 + start[4] * 60 + start[5];
+    int stopSecs = stop[3] * 3600 + stop[4] * 60 + stop[5];
+
+    return startSecs > stopSecs;
+}
+
 int getDaysInMonth(int month, int year) {
     if (month == 2) {
         return isLeapYear(year) ? 29 : 28;
@@ -44,8 +51,13 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[3] * 3600 + arrStart[4] * 60 + arrStart[5];
     int totalSecsStop = arrStop[3] * 3600 + arrStop[4] * 60 + arrStop[5];
 
+<<<<<<< HEAD
     if (totalSecsStart > totalSecsStop) {
         totalSecsStop += ( 24 * 3600 );
+=======
+    if (midnightCross(arrStart, arrStop)) {
+        totalSecsStop += (24 * 3600);
+>>>>>>> no-librairies
     }
 
     int diff = totalSecsStop - totalSecsStart;
@@ -80,6 +92,11 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
 
 char* calcDate(const int arrStart[], const int arrStop[]) {
     int diff = daysSinceYearZero(arrStop) - daysSinceYearZero(arrStart);
+
+    if (midnightCross(arrStart, arrStop)) {
+        diff--;
+    }
+
     int resultWeek = diff / 7;
     int resultDay = diff % 7;
 
