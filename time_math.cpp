@@ -51,13 +51,8 @@ char* calcTime(const int arrStart[], const int arrStop[]) {
     int totalSecsStart = arrStart[3] * 3600 + arrStart[4] * 60 + arrStart[5];
     int totalSecsStop = arrStop[3] * 3600 + arrStop[4] * 60 + arrStop[5];
 
-<<<<<<< HEAD
-    if (totalSecsStart > totalSecsStop) {
-        totalSecsStop += ( 24 * 3600 );
-=======
     if (midnightCross(arrStart, arrStop)) {
         totalSecsStop += (24 * 3600);
->>>>>>> no-librairies
     }
 
     int diff = totalSecsStop - totalSecsStart;
