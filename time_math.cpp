@@ -2,6 +2,25 @@
 #include "string_utils.h"
 #include "constants.h"
 
+int digitSum(const char* str) {
+    int sum = 0;
+
+    for (int i = 0; str[i]; ++i) {
+        if (isDigit(str[i])) {
+            char* digit = new char[2];
+            digit[0] = str[i];
+            digit[1] = '\0';
+            sum += strToInt(digit);
+        }
+    }
+
+    return sum;
+}
+
+bool isNull(const char* date, const char* time) {
+    return digitSum(date) + digitSum(time) == 0;
+}
+
 bool isLeapYear(int year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }

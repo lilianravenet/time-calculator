@@ -44,16 +44,19 @@ int main(int argc, char* argv[]) {
 
     char* result = new char[strLen(resultDate) + strLen(resultTime) + 1];
     result[0] = '\0';
-    
-    appendStr(result, resultDate);
-    appendStr(result, " ");
-    appendStr(result, resultTime);
+
+    if (!isNull(resultDate, resultTime)) {        
+        appendStr(result, resultDate);
+        appendStr(result, " ");
+        appendStr(result, resultTime);
+    } else {
+        appendStr(result, "Null");
+    }
     
     print("Time diff: ");
     println(result);
     
-    delete[] startTime;
-    delete[] stopTime;
+    delete[] result;
 
     return 0;
 }

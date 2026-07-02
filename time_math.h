@@ -1,6 +1,8 @@
 #ifndef TIME_MATH_H
 #define TIME_MATH_H
 
+int digitSum(const char* str);
+bool isNull(const char* date, const char* time);
 bool isLeapYear(const int year);
 bool midnightCross(const int start[], const int stop[]);
 int getDaysInMonth(int month, int year);
