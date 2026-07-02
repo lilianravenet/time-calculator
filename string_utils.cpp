@@ -95,8 +95,6 @@ void appendStr(char* str, const char* modif) {
 }
 
 int* organizeDateTime(int* array) {
-    // "DD/MM/YYYY HH:MM:SS" -> [YYYY, MM, DD, HH, MM, SS]
-
     int bucket = array[0];
     array[0] = array[2];
     array[2] = bucket;
@@ -105,7 +103,7 @@ int* organizeDateTime(int* array) {
 }
 
 int* parseValue(const char* time) {
-    int* values = new int[6];
+    int* values = new int[3];
 
     int position = 0;
     int currentValue = 0;

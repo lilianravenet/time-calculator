@@ -1,4 +1,5 @@
 .vscode/
-main
-lowlevel
 *.s
+linux
+mac
+windows
