@@ -1,5 +1,7 @@
 .vscode/
 *.s
+main
+lowlevel
 linux
 mac
 windows
