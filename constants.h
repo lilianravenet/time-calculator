@@ -2,10 +2,9 @@
 #define CONSTANTS_H
 
 namespace Constants {
-    constexpr int BUFFER_SIZE = 16;
-    constexpr int daysPerMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    char* currentOS = "default"; // 8 slots
-    const char* linux[] = {
+    inline constexpr int BUFFER_SIZE = 16;
+    inline constexpr int daysPerMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    inline const char* tux[] = {
         "alacritty",
         "cool-retro-term",
         "gnome-terminal",
@@ -16,16 +15,18 @@ namespace Constants {
         "xterm",
         nullptr
     };
-    const char* windows[] = {
+    inline const char* windows[] = {
         "cmd.exe",
+        "powershell.exe",
         nullptr
     };
-    const char* macos[] = {
+    inline const char* macos[] = {
         "iTerm2",
         "Terminal",
         nullptr
     };
-    const char** allTerminals[] = { linux, windows, macos };
+    inline const char** allTerminals[] = { tux, windows, macos };
+    inline char* currentOS = new char[4];
     // [YEAR, MONTH, DAY, HOUR, MINUTE, SECOND]
 }
 

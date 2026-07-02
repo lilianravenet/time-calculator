@@ -1,9 +1,11 @@
 #include "display.h"
 #include "string_utils.h"
+#include "terminal.h"
 #include "time_math.h"
 #include "constants.h"
 
 int main(int argc, char* argv[]) {
+    openTerminal();
     // [year, month, day, hour, minute, second]
     char* startTime = new char[Constants::BUFFER_SIZE / 2];
     char* stopTime = new char[Constants::BUFFER_SIZE / 2];

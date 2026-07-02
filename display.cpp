@@ -1,5 +1,4 @@
 #include "display.h"
-#include <unistd.h>
 
 void print(const char* str) {
     int len = 0;
