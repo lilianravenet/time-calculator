@@ -8,9 +8,12 @@ void getOS() {
 
     #ifdef _WIN32
         appendStr(Constants::currentOS, "win");
+        println("Current OS: Windows");
     #elif __linux__
         appendStr(Constants::currentOS, "tux");
+        println("Current OS: Linux");
     #elif __APPLE__
         appendStr(Constants::currentOS, "mac");
+        println("Current OS: MacOS");
     #endif
 }
