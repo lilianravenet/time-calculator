@@ -27,6 +27,8 @@ namespace Constants {
     };
     inline const char** allTerminals[] = { tux, windows, macos };
     inline char* currentOS = new char[4];
+    inline const char* systemTerm = nullptr;
+    inline const bool ignoreErrors = true;
     // [YEAR, MONTH, DAY, HOUR, MINUTE, SECOND]
 }
 
