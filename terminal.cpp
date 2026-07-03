@@ -14,23 +14,21 @@ void openTerminal() {
     else return;
 
     for (int i = 0; Constants::allTerminals[osIndex][i] != NULL; i++) {
+        char* cmd;
+
         if (Constants::ignoreErrors) {
-            switch (osIndex) {
-                case 0:
-                case 2:
-                    char* cmd = new char[strLen(Constants::allTerminals[osIndex][i]) + strLen(" 2>/dev/null") + 1];
-                    appendStr(cmd, Constants::allTerminals[osIndex][i]);
-                    appendStr(cmd, " 2>/dev/null");
-                    break;
-                case 1:
-                    char* cmd = new char[strLen(Constants::allTerminals[osIndex][i]) + strLen(" 2>nul") + 1];
-                    appendStr(cmd, Constants::allTerminals[osIndex][i]);
-                    appendStr(cmd, " 2>nul");
-                    break;
-            }
+            const char* suffix = (osIndex == 1) ? " 2>nul" : " 2>/dev/null";
+            int size = strLen(Constants::allTerminals[osIndex][i]) + strLen(suffix) + 1;
+
+            cmd = new char[size];
+            cmd[0] = '\0';
+
+            appendStr(cmd, Constants::allTerminals[osIndex][i]);
+            appendStr(cmd, suffix);
         } else {
             char* cmd = strCopy(Constants::allTerminals[osIndex][i]);
         }
+
         int result = std::system(cmd);
         if (result == 0) {
             Constants::systemTerm = Constants::allTerminals[osIndex][i];
@@ -38,9 +36,9 @@ void openTerminal() {
             println(Constants::systemTerm);
             break;
         }
-    }
 
-    if (Constants::ignoreErrors) delete[] cmd;
+        delete[] cmd;
+    }
 }
 
 void closeTerminal() {
