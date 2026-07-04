@@ -41,6 +41,18 @@ void openTerminal() {
     }
 }
 
-void closeTerminal() {
-    // close
+void closeTerminal(const int pid, const int osNumber) {
+    char* cmd;
+
+    const char* kill = (osNumber == 1) ? "taskkill /F /PID " : "kill -9 ";
+    int size = strLen(kill) + strLen(intToStr(pid)) + 1;
+    
+    cmd = new char[size];
+    cmd[0] = '\0';
+
+    appendStr(cmd, kill);
+    appendStr(cmd, intToStr(pid));
+
+    std::system(cmd);
+    delete[] cmd;
 }
