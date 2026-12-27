@@ -1,60 +1,42 @@
-#include "display.h"
-#include "string_utils.h"
-#include "time_math.h"
-#include "constants.h"
+#include "Display.h"
+#include "String.h"
+#include "Math.h"
+#include <cstring>
+#include <string>
 
 int main(int argc, char* argv[]) {
     // [year, month, day, hour, minute, second]
-    char* startTime = new char[Constants::BUFFER_SIZE / 2];
-    char* stopTime = new char[Constants::BUFFER_SIZE / 2];
+    std::string startTime;
+    std::string stopTime;
 
     for (int i = 0; i < argc; i++) {
-        int j;
-
-        if (strCompare(argv[i], "-b") == 0 || strCompare(argv[i], "--begin") == 0) {
-            char* argvArg = argv[i + 1];
-
-            for (j = 0; argvArg[j] != '\0'; j++) {
-                startTime[j] = argvArg[j];
-            }
-
-            startTime[j] = '\0';
-
-        } else if (strCompare(argv[i], "-e") == 0 || strCompare(argv[i], "--end") == 0) {
-            char* argvArg = argv[i + 1];
-
-            for (j = 0; argvArg[j] != '\0'; j++) {
-                stopTime[j] = argvArg[j];
-            }
-
-            stopTime[j] = '\0';
-
-        } else if (strCompare(argv[i], "-h") == 0 || strCompare(argv[i], "--help") == 0) {
+        if (std::strcmp(argv[i], "-b") == 0 || std::strcmp(argv[i], "--begin") == 0) {
+            std::string argvArg = argv[i + 1];
+            startTime = argvArg;
+        } else if (std::strcmp(argv[i], "-e") == 0 || std::strcmp(argv[i], "--end") == 0) {
+            std::string argvArg = argv[i + 1];
+            stopTime = argvArg;
+        } else if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
             displayHelp();
         }
     }
 
-    int* startArr = organizeDateTime(parseValue(startTime));
-    int* stopArr = organizeDateTime(parseValue(stopTime));
+    int* start = organizeDateTime(parseValue(startTime));
+    int* stop = organizeDateTime(parseValue(stopTime));
 
-    char* resultDate = calcDate(startArr, stopArr);
-    char* resultTime = calcTime(startArr, stopArr);
+    std::string resultDate = calcDate(start, stop);
+    std::string resultTime = calcTime(start, stop);
 
-    char* result = new char[strLen(resultDate) + strLen(resultTime) + 1];
-    result[0] = '\0';
-
-    if (!isNull(resultDate, resultTime)) {        
-        appendStr(result, resultDate);
-        appendStr(result, " ");
-        appendStr(result, resultTime);
+    std::string result;
+    if (!isNull(resultDate, resultTime)) {
+        result += resultDate;
+        result += " ";
+        result += resultTime;
     } else {
-        appendStr(result, "Null");
+        result += "NULL";
     }
     
-    print("Time diff: ");
-    println(result);
-    
-    delete[] result;
+    std::cout << "Time diff: " << result << '\n';
 
     return 0;
 }

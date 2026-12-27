@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -std=c++17
+CXXFLAGS = -Wall -std=c++20
 TARGET = timecalc
 SOURCES = main.cpp string_utils.cpp time_math.cpp display.cpp
 OBJECTS = $(SOURCES:.cpp=.o)

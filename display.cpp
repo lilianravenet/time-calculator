@@ -1,25 +1,12 @@
-#include "display.h"
-#include <unistd.h>
-
-void print(const char* str) {
-    int len = 0;
-    while (str[len] != '\0') len++;
-
-    write(1, str, len);
-}
-
-void println(const char* str) {
-    print(str);
-    print("\n");
-}
+#include "Display.h"
+#include <iostream>
 
 void displayHelp() {
-    println("C++ TIME CALCULATOR");
-    println("flags:");
-    println("-b or --begin    start time");
-    println("-e or --end      stop time");
-    println("-h or --help     display this help");
-    println("");
-    println("24h format:      DD/MM/YYYY HH:MM:SS");
-    println("Example usage:   ./main -b \"9/3/2012 11:06:04\" -e \"26/6/2026 17:14:03\"");
+    std::cout << "C++ TIME CALCULATOR\n";
+    std::cout << "flags: \n";
+    std::cout << "-b or --begin  start time\n";
+    std::cout << "-e or --end    stop time\n";
+    std::cout << "-h or --help   display this help\n\n";
+    std::cout << "14h format:    DD/MM/YYYY HH:MM:SS\n";
+    std::cout << "Example:       ./main -b \"09/03/2012 11:06:04\" -e \"27/12/2026 10:18:12\"\n";
 }
