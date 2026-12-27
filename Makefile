@@ -1,17 +1,32 @@
 CXX = g++
-CXXFLAGS = -Wall -std=c++20
-TARGET = timecalc
-SOURCES = main.cpp string_utils.cpp time_math.cpp display.cpp
-OBJECTS = $(SOURCES:.cpp=.o)
 
-$(TARGET): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) -o $@ $^
+COMMON_FLAGS = -std=c++20 -m64 -Wall -Iinclude
+DEBUG_FLAGS = $(COMMON_FLAGS) -g
+RELEASE_FLAGS = $(COMMON_FLAGS) -O3
+
+DIR ?= debug
+CXXFLAGS ?= $(DEBUG_FLAGS)
+
+SRC = $(wildcard src/*.cpp)
+OBJ = $(SRC:.cpp=.o)
+
+all: bin/$(DIR)/main clean
+
+debug:
+	$(MAKE) DIR=debug CXXFLAGS="$(DEBUG_FLAGS)" run
+
+release:
+	$(MAKE) DIR=release CXXFLAGS="$(RELEASE_FLAGS)" run
+
+bin/$(DIR)/main: $(OBJ)
+	mkdir -p bin/$(DIR)
+	$(CXX) $(OBJ) -o $@
 
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) -c $< -o $@ $(CXXFLAGS)
+
+run: all
+	./bin/$(DIR)/main -b 09/03/2012 21:03:54 -e 27/12/2026 12:45:03
 
 clean:
-	rm -f $(OBJECTS) $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET) -b 09:30:00 -e 17:45:30
+	rm -f src/*.o
