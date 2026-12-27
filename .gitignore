@@ -1,4 +1,9 @@
 .vscode/
+*.s
 main
 lowlevel
-*.s
+linux
+mac
+windows
+*.zip
+
