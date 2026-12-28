@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     }
 
     int* start = organizeDateTime(parseValue(startTime));
-    int* stop = organizeDateTime(parseValue(stopTime));
+    int* stop  = organizeDateTime(parseValue(stopTime));
 
     std::string resultDate = calcDate(start, stop);
     std::string resultTime = calcTime(start, stop);
@@ -41,3 +41,4 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
+

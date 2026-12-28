@@ -5,7 +5,7 @@
 #include <bits/stdc++.h>
 #include <string>
 
-int* organizeDateTime(int* array);
-int* parseValue(const std::string time);
+int* organizeDateTime(int array[]);
+int* parseValue(const std::string& time);
 
 #endif
