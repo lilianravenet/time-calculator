@@ -18,6 +18,7 @@ int main(int argc, char* argv[]) {
             stopTime = argvArg;
         } else if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
             displayHelp();
+            return 0;
         }
     }
 
