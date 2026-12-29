@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 #include <string>
+#include <vector>
 #include "Math.h"
 #include "Constants.h"
 
@@ -14,7 +15,7 @@ bool isLeapYear(int year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
-bool midnightCross(const int start[], const int stop[]) {
+bool midnightCross(const std::vector<int>& start, const std::vector<int>& stop) {
     // totalStartSeconds > totalStopSeconds
     return start[3] * 3600 + start[4] * 60 + start[5] > stop[3] * 3600 + stop[4] * 60 + stop[5];
 }
@@ -24,7 +25,7 @@ int getDaysInMonth(const int month, const int year) {
     return Constants::daysPerMonth[month - 1];
 }
 
-int daysSinceYearZero(const int date[]) {
+int daysSinceYearZero(const std::vector<int>& date) {
     // date[%Y, %m, %d]
     int totalDays = 0;
     // complete years
@@ -42,7 +43,7 @@ int daysSinceYearZero(const int date[]) {
     return totalDays;
 }
 
-std::string calcTime(const int start[], const int stop[]) {
+std::string calcTime(const std::vector<int>& start, const std::vector<int>& stop) {
     const int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
     int totalStop = stop[3] * 3600 + stop[4] * 60 + stop[5];
 
@@ -66,7 +67,7 @@ std::string calcTime(const int start[], const int stop[]) {
     return formOutput;
 }
 
-std::string calcDate(const int start[], const int stop[]) {
+std::string calcDate(const std::vector<int>& start, const std::vector<int>& stop) {
     int diff = daysSinceYearZero(stop) - daysSinceYearZero(start);
     if (midnightCross(start, stop)) diff--;
 

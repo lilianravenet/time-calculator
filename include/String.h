@@ -4,8 +4,9 @@
 #include <algorithm>
 #include <bits/stdc++.h>
 #include <string>
+#include <vector>
 
-int* organizeDateTime(int array[]);
-int* parseValue(const std::string& time);
+std::vector<int> organizeDateTime(std::vector<int> array);
+std::vector<int> parseValue(const std::string& time);
 
 #endif

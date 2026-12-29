@@ -4,6 +4,7 @@
 #include <cstring>
 #include <iostream>
 #include <string>
+#include <vector>
 
 int main(int argc, char* argv[]) {
     // [year, month, day, hour, minute, second]
@@ -28,8 +29,8 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    int* start = organizeDateTime(parseValue(startTime));
-    int* stop  = organizeDateTime(parseValue(stopTime));
+    std::vector start = organizeDateTime(parseValue(startTime));
+    std::vector stop  = organizeDateTime(parseValue(stopTime));
     std::string date = calcDate(start, stop);
     std::string time = calcTime(start, stop);
 

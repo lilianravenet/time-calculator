@@ -1,15 +1,16 @@
 #include <algorithm>
 #include <bits/stdc++.h>
 #include <string>
+#include <vector>
 #include "String.h"
 
-int* organizeDateTime(int array[]) {
+std::vector<int> organizeDateTime(std::vector<int> array) {
     std::swap(array[0], array[2]);
     return array;
 }
 
-int* parseValue(const std::string& time) {
-    int* values = new int[3];
+std::vector<int> parseValue(const std::string& time) {
+    std::vector<int> values(3);
     int position = 0;
     int current = 0;
 
