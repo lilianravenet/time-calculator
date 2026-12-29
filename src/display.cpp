@@ -8,5 +8,5 @@ void displayHelp() {
     std::cout << "-e or --end    stop time\n";
     std::cout << "-h or --help   display this help\n\n";
     std::cout << "24h format:    DD/MM/YYYY HH:MM:SS\n";
-    std::cout << "Example:       ./main -b \"09/03/2012 11:06:04\" -e \"27/12/2026 10:18:12\"\n";
+    std::cout << "Example:       ./main -b \"01/01/1970 11:06:04\" -e \"27/12/2026 10:18:12\"\n";
 }

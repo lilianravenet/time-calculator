@@ -3,7 +3,7 @@
 #include "Math.h"
 #include "Constants.h"
 
-int digitSum(const std::string str) {
+int digitSum(const std::string& str) {
     int sum = 0;
     for (char c : str) {
         if (std::isdigit(c)) sum += c - '0';
@@ -11,8 +11,8 @@ int digitSum(const std::string str) {
     return sum;
 }
 
-bool isNull(const std::string date, const std::string time) {
-    return digitSum(date) + digitSum(time) == 0;
+bool isNull(const std::string& str) {
+    return digitSum(str) == 0;
 }
 
 bool isLeapYear(int year) {
@@ -22,7 +22,6 @@ bool isLeapYear(int year) {
 bool midnightCross(const int start[], const int stop[]) {
     int startSecs = start[3] * 3600 + start[4] * 60 + start[5];
     int stopSecs = stop[3] * 3600 + stop[4] * 60 + stop[5];
-
     return startSecs > stopSecs;
 }
 
@@ -37,18 +36,15 @@ int daysSinceYearZero(const int date[]) {
     int day = date[2];
 
     int totalDays = 0;
-
     // complete years
     for (int y = 0; y < year; y++) {
         totalDays += 365;
         if (isLeapYear(y)) totalDays++;
     }
-
     // complete months
     for (int m = 1; m < month; m++) {
         totalDays += getDaysInMonth(m, year);
     }
-
     // add current day
     totalDays += day;
 
@@ -69,9 +65,9 @@ std::string calcTime(const int start[], const int stop[]) {
 
     std::string formOutput;
     for (int i = 0; i < 3; i++) {
-        if (results[i] < 10) formOutput += "0";
+        if (results[i] < 10) formOutput += '0';
         formOutput += std::to_string(results[i]);
-        if (i < 2) formOutput += ":";
+        if (i < 2) formOutput += ':';
     }
 
     return formOutput;
@@ -79,7 +75,6 @@ std::string calcTime(const int start[], const int stop[]) {
 
 std::string calcDate(const int start[], const int stop[]) {
     int diff = daysSinceYearZero(stop) - daysSinceYearZero(start);
-
     if (midnightCross(start, stop)) diff--;
 
     int resultWeek = diff / 7;
@@ -89,16 +84,13 @@ std::string calcDate(const int start[], const int stop[]) {
     std::string dayStr = std::to_string(resultDay);
 
     int numOfDigits = dayStr.length();
-    if (resultWeek != 0) numOfDigits += weekStr.length();
-
     std::string formOutput;
     if (resultWeek != 0) {
-        formOutput += weekStr;
-        formOutput += "w ";
+        numOfDigits += weekStr.length();
+        formOutput += weekStr + "w ";
     }
     
-    formOutput += dayStr;
-    formOutput += "d";
+    formOutput += dayStr + 'd';
 
     return formOutput;
 }

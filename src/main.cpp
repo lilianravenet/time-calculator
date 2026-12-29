@@ -24,18 +24,11 @@ int main(int argc, char* argv[]) {
 
     int* start = organizeDateTime(parseValue(startTime));
     int* stop  = organizeDateTime(parseValue(stopTime));
+    std::string date = calcDate(start, stop);
+    std::string time = calcTime(start, stop);
 
-    std::string resultDate = calcDate(start, stop);
-    std::string resultTime = calcTime(start, stop);
-
-    std::string result;
-    if (!isNull(resultDate, resultTime)) {
-        result += resultDate;
-        result += " ";
-        result += resultTime;
-    } else {
-        result += "NULL";
-    }
+    std::string result = "NULL";
+    if (!isNull(date) && !isNull(time)) result = date + ' ' + time;
     
     std::cout << "Time diff: " << result << '\n';
 
