@@ -6,7 +6,7 @@
 
 bool isNull(const std::string& str) {
     for (char c : str) {
-        if (std::isdigit(c)) return false;
+        if (std::isdigit(c) && c != '0') return false;
     }
     return true;
 }
