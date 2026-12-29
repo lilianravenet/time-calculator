@@ -20,9 +20,8 @@ bool isLeapYear(int year) {
 }
 
 bool midnightCross(const int start[], const int stop[]) {
-    int startSecs = start[3] * 3600 + start[4] * 60 + start[5];
-    int stopSecs = stop[3] * 3600 + stop[4] * 60 + stop[5];
-    return startSecs > stopSecs;
+    // totalStartSeconds > totalStopSeconds
+    return start[3] * 3600 + start[4] * 60 + start[5] > stop[3] * 3600 + stop[4] * 60 + stop[5];
 }
 
 int getDaysInMonth(const int month, const int year) {
@@ -31,37 +30,36 @@ int getDaysInMonth(const int month, const int year) {
 }
 
 int daysSinceYearZero(const int date[]) {
-    int year = date[0];
-    int month = date[1];
-    int day = date[2];
-
+    // date[%Y, %m, %d]
     int totalDays = 0;
     // complete years
-    for (int y = 0; y < year; y++) {
+    for (int y = 0; y < date[0]; y++) {
         totalDays += 365;
         if (isLeapYear(y)) totalDays++;
     }
     // complete months
-    for (int m = 1; m < month; m++) {
-        totalDays += getDaysInMonth(m, year);
+    for (int m = 1; m < date[1]; m++) {
+        totalDays += getDaysInMonth(m, date[0]);
     }
     // add current day
-    totalDays += day;
+    totalDays += date[2];
 
     return totalDays;
 }
 
 std::string calcTime(const int start[], const int stop[]) {
-    int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
+    const int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
     int totalStop = stop[3] * 3600 + stop[4] * 60 + stop[5];
 
     if (midnightCross(start, stop)) totalStop += (24 * 3600);
-    int diff = totalStop - totalStart;
+    const int diff = totalStop - totalStart;
 
-    int h = diff / 3600;
-    int m = (diff % 3600) / 60;
-    int s = diff % 60;
-    int results[] = {h, m, s};
+    // %H, %M, %S
+    const int results[] = {
+        diff / 3600,
+        diff % 3600 / 60,
+        diff % 60
+    };
 
     std::string formOutput;
     for (int i = 0; i < 3; i++) {
@@ -77,19 +75,14 @@ std::string calcDate(const int start[], const int stop[]) {
     int diff = daysSinceYearZero(stop) - daysSinceYearZero(start);
     if (midnightCross(start, stop)) diff--;
 
-    int resultWeek = diff / 7;
-    int resultDay = diff % 7;
+    const int resultWeek = diff / 7;
+    const int resultDay  = diff % 7;
 
-    std::string weekStr = std::to_string(resultWeek);
-    std::string dayStr = std::to_string(resultDay);
+    const std::string weekStr = std::to_string(resultWeek);
+    const std::string dayStr  = std::to_string(resultDay);
 
-    int numOfDigits = dayStr.length();
     std::string formOutput;
-    if (resultWeek != 0) {
-        numOfDigits += weekStr.length();
-        formOutput += weekStr + "w ";
-    }
-    
+    if (resultWeek != 0) formOutput += weekStr + "w ";
     formOutput += dayStr + 'd';
 
     return formOutput;

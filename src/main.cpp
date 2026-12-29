@@ -11,11 +11,11 @@ int main(int argc, char* argv[]) {
 
     for (int i = 0; i < argc; i++) {
         if (std::strcmp(argv[i], "-b") == 0 || std::strcmp(argv[i], "--begin") == 0) {
-            std::string argvArg = argv[i + 1];
-            startTime = argvArg;
+            std::string arg = argv[i + 1];
+            startTime = arg;
         } else if (std::strcmp(argv[i], "-e") == 0 || std::strcmp(argv[i], "--end") == 0) {
-            std::string argvArg = argv[i + 1];
-            stopTime = argvArg;
+            std::string arg = argv[i + 1];
+            stopTime = arg;
         } else if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
             displayHelp();
             return 0;
@@ -27,11 +27,9 @@ int main(int argc, char* argv[]) {
     std::string date = calcDate(start, stop);
     std::string time = calcTime(start, stop);
 
-    std::string result = "NULL";
+    std::string result = "Null";
     if (!isNull(date) && !isNull(time)) result = date + ' ' + time;
-    
     std::cout << "Time diff: " << result << '\n';
 
     return 0;
 }
-

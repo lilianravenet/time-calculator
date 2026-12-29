@@ -10,7 +10,7 @@ bool isLeapYear(const int year);
 bool midnightCross(const int start[], const int stop[]);
 int getDaysInMonth(int month, int year);
 int daysSinceYearZero(const int date[]);
-std::string calcTime(const int arrStart[], const int arrStop[]);
-std::string calcDate(const int arrStart[], const int arrStop[]);
+std::string calcTime(const int start[], const int stop[]);
+std::string calcDate(const int start[], const int stop[]);
 
 #endif
