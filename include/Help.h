@@ -1,5 +1,5 @@
-#ifndef DISPLAY_H
-#define DISPLAY_H
+#ifndef HELP_H
+#define HELP_H
 
 #include <iostream>
 

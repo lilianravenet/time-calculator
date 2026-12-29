@@ -26,7 +26,7 @@ bin/$(DIR)/main: $(OBJ)
 	$(CXX) -c $< -o $@ $(CXXFLAGS)
 
 run: all
-	./bin/$(DIR)/main -b 09/03/2012 21:03:54 -e 27/12/2026 12:45:03
+	./bin/$(DIR)/main
 
 clean:
 	rm -f src/*.o

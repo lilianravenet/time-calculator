@@ -1,4 +1,4 @@
-#include "Display.h"
+#include "Help.h"
 #include <iostream>
 
 void displayHelp() {

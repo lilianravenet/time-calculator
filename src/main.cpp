@@ -1,6 +1,6 @@
-#include "Display.h"
-#include "String.h"
+#include "Help.h"
 #include "Math.h"
+#include "String.h"
 #include <cstring>
 #include <string>
 
@@ -8,6 +8,11 @@ int main(int argc, char* argv[]) {
     // [year, month, day, hour, minute, second]
     std::string startTime;
     std::string stopTime;
+
+    if (argc < 2) {
+        std::cout << "Use -h or --help for more information\n";
+        return 0;
+    }
 
     for (int i = 0; i < argc; i++) {
         if (std::strcmp(argv[i], "-b") == 0 || std::strcmp(argv[i], "--begin") == 0) {
