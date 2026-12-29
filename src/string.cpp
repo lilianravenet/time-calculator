@@ -10,7 +10,7 @@ std::vector<int> organizeDateTime(std::vector<int> array) {
 }
 
 std::vector<int> parseValue(const std::string& time) {
-    std::vector<int> values(3);
+    std::vector<int> values(6);
     int position = 0;
     int current = 0;
 
@@ -27,6 +27,6 @@ std::vector<int> parseValue(const std::string& time) {
         }
     }
 
-    values[position] = current;
+    if (position < static_cast<int>(values.size())) values[position] = current;
     return values;
 }
