@@ -3,16 +3,15 @@
 #include "Math.h"
 #include "Constants.h"
 
-int digitSum(const std::string& str) {
-    int sum = 0;
-    for (char c : str) {
-        if (std::isdigit(c)) sum += c - '0';
-    }
-    return sum;
-}
-
 bool isNull(const std::string& str) {
-    return digitSum(str) == 0;
+    bool null = true;
+    for (char c : str) {
+        if (std::isdigit(c)) {
+            null = false;
+            break;
+        }
+    }
+    return null;
 }
 
 bool isLeapYear(int year) {
