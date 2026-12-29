@@ -46,8 +46,9 @@ int daysSinceYearZero(const std::vector<int>& date) {
 std::string calcTime(const std::vector<int>& start, const std::vector<int>& stop) {
     const int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
     const int totalStop  = stop[3]  * 3600 + stop[4]  * 60 + stop[5];
-    // add one day to totalStop if there's a midnight crossing
-    const int diff = midnightCross(start, stop) ? (totalStop + (24 * 3600) - totalStart) : (totalStop - totalStart);
+    // add one day to diff if there's a midnight crossing
+    int diff = totalStop - totalStart;
+    if (midnightCross(start, stop)) diff += 24 * 3600;
 
     // %H, %M, %S
     const int results[] = {
