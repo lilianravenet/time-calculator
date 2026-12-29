@@ -45,10 +45,9 @@ int daysSinceYearZero(const std::vector<int>& date) {
 
 std::string calcTime(const std::vector<int>& start, const std::vector<int>& stop) {
     const int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
-    int totalStop = stop[3] * 3600 + stop[4] * 60 + stop[5];
-
-    if (midnightCross(start, stop)) totalStop += (24 * 3600);
-    const int diff = totalStop - totalStart;
+    const int totalStop  = stop[3]  * 3600 + stop[4]  * 60 + stop[5];
+    // add one day to totalStop if there's a midnight crossing
+    const int diff = midnightCross(start, stop) ? (totalStop + (24 * 3600) - totalStart) : (totalStop - totalStart);
 
     // %H, %M, %S
     const int results[] = {
@@ -71,15 +70,14 @@ std::string calcDate(const std::vector<int>& start, const std::vector<int>& stop
     int diff = daysSinceYearZero(stop) - daysSinceYearZero(start);
     if (midnightCross(start, stop)) diff--;
 
-    const int resultWeek = diff / 7;
-    const int resultDay  = diff % 7;
+    const int weeks = diff / 7;
+    const int days  = diff % 7;
 
-    const std::string weekStr = std::to_string(resultWeek);
-    const std::string dayStr  = std::to_string(resultDay);
+    const std::string weekStr = std::to_string(weeks);
+    const std::string dayStr  = std::to_string(days);
 
-    std::string formOutput;
-    if (resultWeek != 0) formOutput += weekStr + "w ";
-    formOutput += dayStr + 'd';
+    std::string formOutput = dayStr + 'd';
+    if (weeks != 0) formOutput.insert(0, weekStr + "w ");
 
     return formOutput;
 }
