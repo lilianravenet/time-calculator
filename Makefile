@@ -19,7 +19,6 @@ release:
 	$(MAKE) DIR=release CXXFLAGS="$(RELEASE_FLAGS)" run
 
 bin/$(DIR)/main: $(OBJ)
-	mkdir -p bin/$(DIR)
 	$(CXX) $(OBJ) -o $@
 
 %.o: %.cpp
