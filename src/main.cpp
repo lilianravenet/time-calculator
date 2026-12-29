@@ -29,8 +29,8 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    std::vector start = organizeDateTime(parseValue(startTime));
-    std::vector stop  = organizeDateTime(parseValue(stopTime));
+    std::vector<int> start = organizeDateTime(parseValue(startTime));
+    std::vector<int> stop  = organizeDateTime(parseValue(stopTime));
     std::string date = calcDate(start, stop);
     std::string time = calcTime(start, stop);
 
