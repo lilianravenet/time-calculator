@@ -4,14 +4,10 @@
 #include "Constants.h"
 
 bool isNull(const std::string& str) {
-    bool null = true;
     for (char c : str) {
-        if (std::isdigit(c)) {
-            null = false;
-            break;
-        }
+        if (std::isdigit(c)) return false;
     }
-    return null;
+    return true;
 }
 
 bool isLeapYear(int year) {
