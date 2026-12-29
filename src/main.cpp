@@ -22,14 +22,14 @@ int main(int argc, char* argv[]) {
         else if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help")  == 0) displayHelp();
     }
 
-    std::vector<int> start = organizeDateTime(parseValue(startTime));
-    std::vector<int> stop  = organizeDateTime(parseValue(stopTime));
-    std::string date = calcDate(start, stop);
-    std::string time = calcTime(start, stop);
+    const std::vector<int> start = organizeDateTime(parseValue(startTime));
+    const std::vector<int> stop  = organizeDateTime(parseValue(stopTime));
+    const std::string date = calcDate(start, stop);
+    const std::string time = calcTime(start, stop);
 
-    std::string result = "Null";
-    if (!isNull(date) && !isNull(time)) result = date + ' ' + time;
-    std::cout << "Time diff: " << result << '\n';
+    std::string final = "Null";
+    if (!isNull(date) && !isNull(time)) final = date + ' ' + time;
+    std::cout << "Time diff: " << final << '\n';
 
     return 0;
 }
