@@ -17,7 +17,7 @@ bool isLeapYear(int year) {
 
 bool midnightCross(const std::vector<int>& start, const std::vector<int>& stop) {
     // totalStartSeconds > totalStopSeconds
-    return start[3] * 3600 + start[4] * 60 + start[5] > stop[3] * 3600 + stop[4] * 60 + stop[5];
+    return start[Constants::HOUR] * 3600 + start[Constants::MINUTE] * 60 + start[Constants::SECOND] > stop[Constants::HOUR] * 3600 + stop[Constants::MINUTE] * 60 + stop[Constants::SECOND];
 }
 
 int getDaysInMonth(const int month, const int year) {
@@ -29,23 +29,23 @@ int daysSinceYearZero(const std::vector<int>& date) {
     // date[%Y, %m, %d]
     int totalDays = 0;
     // complete years
-    for (int y = 0; y < date[0]; y++) {
+    for (int y = 0; y < date[Constants::YEAR]; y++) {
         totalDays += 365;
         if (isLeapYear(y)) totalDays++;
     }
     // complete months
-    for (int m = 1; m < date[1]; m++) {
-        totalDays += getDaysInMonth(m, date[0]);
+    for (int m = 1; m < date[Constants::MONTH]; m++) {
+        totalDays += getDaysInMonth(m, date[Constants::YEAR]);
     }
     // add current day
-    totalDays += date[2];
+    totalDays += date[Constants::DAY];
 
     return totalDays;
 }
 
 std::string calcTime(const std::vector<int>& start, const std::vector<int>& stop) {
-    const int totalStart = start[3] * 3600 + start[4] * 60 + start[5];
-    const int totalStop  = stop[3]  * 3600 + stop[4]  * 60 + stop[5];
+    const int totalStart = start[Constants::HOUR] * 3600 + start[Constants::MINUTE] * 60 + start[Constants::SECOND];
+    const int totalStop  = stop[Constants::HOUR]  * 3600 + stop[Constants::MINUTE]  * 60 + stop[Constants::SECOND];
     // add one day to diff if there's a midnight crossing
     int diff = totalStop - totalStart;
     if (midnightCross(start, stop)) diff += 24 * 3600;
