@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
     const std::string time = calcTime(start, stop);
 
     std::string final = "Null";
-    if (!isNull(date) && !isNull(time)) final = date + ' ' + time;
+    if (!isNull(date) || !isNull(time)) final = date + ' ' + time;
     std::cout << "Time diff: " << final << '\n';
 
     return 0;
