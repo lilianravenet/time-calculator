@@ -19,8 +19,7 @@ int main(int argc, char* argv[]) {
         if (std::string_view(argv[i]) == "-h" || std::string_view(argv[i]) == "--help") {
             displayHelp();
             return 0;
-        }
-        if (argc > i + 1) {
+        } else if (argc > i + 1) {
             if      (std::string_view(argv[i]) == "-b" || std::string_view(argv[i]) == "--begin") startTime = argv[++i];
             else if (std::string_view(argv[i]) == "-e" || std::string_view(argv[i]) == "--end")   stopTime  = argv[++i];
         }
