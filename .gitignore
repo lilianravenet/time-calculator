@@ -1,10 +1,7 @@
 .vscode/
+bin/debug/*
+bin/release/*
 *.s
-main
-lowlevel
-linux
-mac
-windows
-*.zip
+*.o
 *.swp
 
